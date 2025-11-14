@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h3>Olá, {{ nome }}</h3>
+
+<form method="post" action="/add" class="mb-3">
+  <input type="text" name="titulo" placeholder="Título da tarefa" class="form-control mb-2" required>
+  <textarea name="descricao" placeholder="Descrição" class="form-control mb-2"></textarea>
+  <button type="submit" class="btn btn-primary">Adicionar</button>
+</form>
+
+{% if tarefas %}
+  <ul class="list-group">
+    {% for t in tarefas %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ t['titulo'] }}</strong><br>
+          <small>{{ t['descricao'] }}</small>
+        </div>
+        <a href="/delete/{{ t['id'] }}" class="btn btn-danger btn-sm">Excluir</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Nenhuma tarefa cadastrada ainda.</p>
+{% endif %}
+{% endblock %}
+
